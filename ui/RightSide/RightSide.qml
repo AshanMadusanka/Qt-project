@@ -6,10 +6,13 @@ import QtQuick.Controls
 Rectangle {
     id: rightSide
 
+    required property Item bottomAnchorTarget
+    required property var systemHandler
+
     anchors {
         top: parent.top
         right: parent.right
-        bottom: bottomBar.top
+        bottom: rightSide.bottomAnchorTarget.top
     }
 
     Plugin {
@@ -79,11 +82,11 @@ Rectangle {
         width: parent.width / 40
         fillMode: Image.PreserveAspectFit
 
-        source: (systemHandler.carLocked ? "qrc:/qt/qml/QtEX1/ui/assets/lock_480px.png" : "qrc:/qt/qml/QtEX1/ui/assets/padlock_480px.png")
+        source: rightSide.systemHandler.carLocked ? "qrc:/qt/qml/QtEX1/ui/assets/lock_480px.png" : "qrc:/qt/qml/QtEX1/ui/assets/padlock_480px.png"
 
         MouseArea {
             anchors.fill: parent
-            onClicked: systemHandler.setLocked(!systemHandler.carLocked)
+            onClicked: rightSide.systemHandler.carLocked = !rightSide.systemHandler.carLocked
         }
     }
 }

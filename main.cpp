@@ -1,6 +1,6 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
-#include <QQmlContext>
+#include <QVariant>
 
 #include <Controllers/system.h>
 
@@ -17,9 +17,10 @@ int main(int argc, char *argv[])
         &app,
         []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
-    engine.loadFromModule("QtEX1", "Main");
 
-    QQmlContext * context (engine.rootContext());
-    context->setContextProperty("systemHandler",&m_systemHandler);
+    engine.setInitialProperties({
+        {"systemHandler", QVariant::fromValue(static_cast<QObject *>(&m_systemHandler))}
+    });
+    engine.loadFromModule("QtEX1", "Main");
     return QCoreApplication::exec();
 }
