@@ -11,12 +11,12 @@ Rectangle{
         bottom: bottomBar.top
     }
 
-    // color: "white"
+    //color: "orange"
 
     Image {
         id: carRender
         anchors.centerIn: parent
-        width: parent.width*0.80
+        width: parent.width*0.90
         fillMode: Image.PreserveAspectFit
         source: "qrc:/qt/qml/QtEX1/ui/assets/car1.jpg"
     }
