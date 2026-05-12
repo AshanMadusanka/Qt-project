@@ -24,6 +24,6 @@ Window {
     LeftSide{
         id: leftSide
 
-        color: "orange"
+
     }
 }
